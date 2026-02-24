@@ -1,0 +1,27 @@
+name: iOS CI
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+
+      - name: Resolve dependencies
+        run: xcodebuild -resolvePackageDependencies -project "PetPottyTrainer.xcodeproj"
+
+      - name: Build and test
+        run: |
+          set -o pipefail
+          xcodebuild -project "PetPottyTrainer.xcodeproj" \
+            -scheme "PetPottyTrainer" \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
+            test CODE_SIGNING_ALLOWED=NO

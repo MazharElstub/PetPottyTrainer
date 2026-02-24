@@ -1,0 +1,842 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+			A1B2C3D42F53A00100000004 /* PetWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F53A00100000001 /* PetWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+			30A80BEA2F3791C800E168B4 /* Auth in Frameworks */ = {isa = PBXBuildFile; productRef = 30A80BE92F3791C800E168B4 /* Auth */; };
+			30A80BEC2F3791C800E168B4 /* Functions in Frameworks */ = {isa = PBXBuildFile; productRef = 30A80BEB2F3791C800E168B4 /* Functions */; };
+			30A80BEE2F3791C800E168B4 /* PostgREST in Frameworks */ = {isa = PBXBuildFile; productRef = 30A80BED2F3791C800E168B4 /* PostgREST */; };
+			30A80BF02F3791C800E168B4 /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = 30A80BEF2F3791C800E168B4 /* Realtime */; };
+		30A80BF22F3791C800E168B4 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 30A80BF12F3791C800E168B4 /* Storage */; };
+		30A80BF42F37FFAB00E168B4 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 30A80BF32F37FFAB00E168B4 /* Supabase */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		30A80B7A2F378D3500E168B4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 30A80B632F378D3500E168B4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 30A80B6A2F378D3500E168B4;
+			remoteInfo = PetPottyTrainer;
+		};
+			30A80B842F378D3500E168B4 /* PBXContainerItemProxy */ = {
+				isa = PBXContainerItemProxy;
+				containerPortal = 30A80B632F378D3500E168B4 /* Project object */;
+				proxyType = 1;
+				remoteGlobalIDString = 30A80B6A2F378D3500E168B4;
+				remoteInfo = PetPottyTrainer;
+			};
+			A1B2C3D42F53A00100000002 /* PBXContainerItemProxy */ = {
+				isa = PBXContainerItemProxy;
+				containerPortal = 30A80B632F378D3500E168B4 /* Project object */;
+				proxyType = 1;
+				remoteGlobalIDString = A1B2C3D42F53A00100000009;
+				remoteInfo = PetWidgetExtension;
+			};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+			30A80B6B2F378D3500E168B4 /* PetPottyTrainer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PetPottyTrainer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+			30A80B792F378D3500E168B4 /* PetPottyTrainerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PetPottyTrainerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+			30A80B832F378D3500E168B4 /* PetPottyTrainerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PetPottyTrainerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+			A1B2C3D42F53A00100000001 /* PetWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PetWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+			30A80BB92F378FBF00E168B4 /* Exceptions for "PetPottyTrainer" folder in "PetPottyTrainer" target */ = {
+				isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				);
+				target = 30A80B6A2F378D3500E168B4 /* PetPottyTrainer */;
+			};
+			A1B2C3D42F53A00100000008 /* Exceptions for "PetWidgetExtension" folder in "PetWidgetExtension" target */ = {
+				isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+				membershipExceptions = (
+					Info.plist,
+				);
+				target = A1B2C3D42F53A00100000009 /* PetWidgetExtension */;
+			};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+			30A80B6D2F378D3500E168B4 /* PetPottyTrainer */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				30A80BB92F378FBF00E168B4 /* Exceptions for "PetPottyTrainer" folder in "PetPottyTrainer" target */,
+			);
+			path = PetPottyTrainer;
+			sourceTree = "<group>";
+		};
+		30A80B7C2F378D3500E168B4 /* PetPottyTrainerTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PetPottyTrainerTests;
+			sourceTree = "<group>";
+		};
+			30A80B862F378D3500E168B4 /* PetPottyTrainerUITests */ = {
+				isa = PBXFileSystemSynchronizedRootGroup;
+				path = PetPottyTrainerUITests;
+				sourceTree = "<group>";
+			};
+			A1B2C3D42F53A00100000006 /* PetWidgetExtension */ = {
+				isa = PBXFileSystemSynchronizedRootGroup;
+				exceptions = (
+					A1B2C3D42F53A00100000008 /* Exceptions for "PetWidgetExtension" folder in "PetWidgetExtension" target */,
+				);
+				path = PetWidgetExtension;
+				sourceTree = "<group>";
+			};
+			A1B2C3D42F53A00100000007 /* PetCore */ = {
+				isa = PBXFileSystemSynchronizedRootGroup;
+				path = PetCore;
+				sourceTree = "<group>";
+			};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+			30A80B682F378D3500E168B4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				30A80BEE2F3791C800E168B4 /* PostgREST in Frameworks */,
+				30A80BEC2F3791C800E168B4 /* Functions in Frameworks */,
+				30A80BF42F37FFAB00E168B4 /* Supabase in Frameworks */,
+				30A80BEA2F3791C800E168B4 /* Auth in Frameworks */,
+				30A80BF22F3791C800E168B4 /* Storage in Frameworks */,
+				30A80BF02F3791C800E168B4 /* Realtime in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		30A80B762F378D3500E168B4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+			30A80B802F378D3500E168B4 /* Frameworks */ = {
+				isa = PBXFrameworksBuildPhase;
+				buildActionMask = 2147483647;
+				files = (
+				);
+				runOnlyForDeploymentPostprocessing = 0;
+			};
+			A1B2C3D42F53A0010000000A /* Frameworks */ = {
+				isa = PBXFrameworksBuildPhase;
+				buildActionMask = 2147483647;
+				files = (
+				);
+				runOnlyForDeploymentPostprocessing = 0;
+			};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		30A80B622F378D3500E168B4 = {
+			isa = PBXGroup;
+				children = (
+					30A80B6D2F378D3500E168B4 /* PetPottyTrainer */,
+					A1B2C3D42F53A00100000006 /* PetWidgetExtension */,
+					A1B2C3D42F53A00100000007 /* PetCore */,
+					30A80B7C2F378D3500E168B4 /* PetPottyTrainerTests */,
+					30A80B862F378D3500E168B4 /* PetPottyTrainerUITests */,
+					30A80B6C2F378D3500E168B4 /* Products */,
+				);
+			sourceTree = "<group>";
+		};
+		30A80B6C2F378D3500E168B4 /* Products */ = {
+			isa = PBXGroup;
+				children = (
+					30A80B6B2F378D3500E168B4 /* PetPottyTrainer.app */,
+					30A80B792F378D3500E168B4 /* PetPottyTrainerTests.xctest */,
+					30A80B832F378D3500E168B4 /* PetPottyTrainerUITests.xctest */,
+					A1B2C3D42F53A00100000001 /* PetWidgetExtension.appex */,
+				);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+			30A80B6A2F378D3500E168B4 /* PetPottyTrainer */ = {
+				isa = PBXNativeTarget;
+				buildConfigurationList = 30A80B8D2F378D3500E168B4 /* Build configuration list for PBXNativeTarget "PetPottyTrainer" */;
+				buildPhases = (
+					30A80B672F378D3500E168B4 /* Sources */,
+					30A80B682F378D3500E168B4 /* Frameworks */,
+					30A80B692F378D3500E168B4 /* Resources */,
+					A1B2C3D42F53A00100000005 /* Embed App Extensions */,
+				);
+				buildRules = (
+				);
+				dependencies = (
+					A1B2C3D42F53A00100000003 /* PBXTargetDependency */,
+				);
+				fileSystemSynchronizedGroups = (
+					30A80B6D2F378D3500E168B4 /* PetPottyTrainer */,
+					A1B2C3D42F53A00100000007 /* PetCore */,
+				);
+				name = PetPottyTrainer;
+			packageProductDependencies = (
+				30A80BE92F3791C800E168B4 /* Auth */,
+				30A80BEB2F3791C800E168B4 /* Functions */,
+				30A80BED2F3791C800E168B4 /* PostgREST */,
+				30A80BEF2F3791C800E168B4 /* Realtime */,
+				30A80BF12F3791C800E168B4 /* Storage */,
+				30A80BF32F37FFAB00E168B4 /* Supabase */,
+			);
+			productName = PetPottyTrainer;
+			productReference = 30A80B6B2F378D3500E168B4 /* PetPottyTrainer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		30A80B782F378D3500E168B4 /* PetPottyTrainerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 30A80B902F378D3500E168B4 /* Build configuration list for PBXNativeTarget "PetPottyTrainerTests" */;
+			buildPhases = (
+				30A80B752F378D3500E168B4 /* Sources */,
+				30A80B762F378D3500E168B4 /* Frameworks */,
+				30A80B772F378D3500E168B4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				30A80B7B2F378D3500E168B4 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				30A80B7C2F378D3500E168B4 /* PetPottyTrainerTests */,
+			);
+			name = PetPottyTrainerTests;
+			packageProductDependencies = (
+			);
+			productName = PetPottyTrainerTests;
+			productReference = 30A80B792F378D3500E168B4 /* PetPottyTrainerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+			30A80B822F378D3500E168B4 /* PetPottyTrainerUITests */ = {
+				isa = PBXNativeTarget;
+				buildConfigurationList = 30A80B932F378D3500E168B4 /* Build configuration list for PBXNativeTarget "PetPottyTrainerUITests" */;
+				buildPhases = (
+				30A80B7F2F378D3500E168B4 /* Sources */,
+				30A80B802F378D3500E168B4 /* Frameworks */,
+				30A80B812F378D3500E168B4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				30A80B852F378D3500E168B4 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				30A80B862F378D3500E168B4 /* PetPottyTrainerUITests */,
+			);
+			name = PetPottyTrainerUITests;
+			packageProductDependencies = (
+			);
+			productName = PetPottyTrainerUITests;
+				productReference = 30A80B832F378D3500E168B4 /* PetPottyTrainerUITests.xctest */;
+				productType = "com.apple.product-type.bundle.ui-testing";
+			};
+			A1B2C3D42F53A00100000009 /* PetWidgetExtension */ = {
+				isa = PBXNativeTarget;
+				buildConfigurationList = A1B2C3D42F53A0010000000D /* Build configuration list for PBXNativeTarget "PetWidgetExtension" */;
+				buildPhases = (
+					A1B2C3D42F53A0010000000C /* Sources */,
+					A1B2C3D42F53A0010000000A /* Frameworks */,
+					A1B2C3D42F53A0010000000B /* Resources */,
+				);
+				buildRules = (
+				);
+				dependencies = (
+				);
+				fileSystemSynchronizedGroups = (
+					A1B2C3D42F53A00100000006 /* PetWidgetExtension */,
+					A1B2C3D42F53A00100000007 /* PetCore */,
+				);
+				name = PetWidgetExtension;
+				packageProductDependencies = (
+				);
+				productName = PetWidgetExtension;
+				productReference = A1B2C3D42F53A00100000001 /* PetWidgetExtension.appex */;
+				productType = "com.apple.product-type.app-extension";
+			};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		30A80B632F378D3500E168B4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1640;
+				LastUpgradeCheck = 1640;
+					TargetAttributes = {
+						30A80B6A2F378D3500E168B4 = {
+							CreatedOnToolsVersion = 16.4;
+						};
+						30A80B782F378D3500E168B4 = {
+						CreatedOnToolsVersion = 16.4;
+						TestTargetID = 30A80B6A2F378D3500E168B4;
+					};
+						30A80B822F378D3500E168B4 = {
+							CreatedOnToolsVersion = 16.4;
+							TestTargetID = 30A80B6A2F378D3500E168B4;
+						};
+						A1B2C3D42F53A00100000009 = {
+							CreatedOnToolsVersion = 16.4;
+						};
+					};
+				};
+			buildConfigurationList = 30A80B662F378D3500E168B4 /* Build configuration list for PBXProject "PetPottyTrainer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 30A80B622F378D3500E168B4;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				30A80BE82F3791C800E168B4 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 30A80B6C2F378D3500E168B4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+				targets = (
+					30A80B6A2F378D3500E168B4 /* PetPottyTrainer */,
+					30A80B782F378D3500E168B4 /* PetPottyTrainerTests */,
+					30A80B822F378D3500E168B4 /* PetPottyTrainerUITests */,
+					A1B2C3D42F53A00100000009 /* PetWidgetExtension */,
+				);
+			};
+/* End PBXProject section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+			A1B2C3D42F53A00100000005 /* Embed App Extensions */ = {
+				isa = PBXCopyFilesBuildPhase;
+				buildActionMask = 2147483647;
+				dstPath = "";
+				dstSubfolderSpec = 13;
+				files = (
+					A1B2C3D42F53A00100000004 /* PetWidgetExtension.appex in Embed App Extensions */,
+				);
+				name = "Embed App Extensions";
+				runOnlyForDeploymentPostprocessing = 0;
+			};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		30A80B692F378D3500E168B4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		30A80B772F378D3500E168B4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+			30A80B812F378D3500E168B4 /* Resources */ = {
+				isa = PBXResourcesBuildPhase;
+				buildActionMask = 2147483647;
+				files = (
+				);
+				runOnlyForDeploymentPostprocessing = 0;
+			};
+			A1B2C3D42F53A0010000000B /* Resources */ = {
+				isa = PBXResourcesBuildPhase;
+				buildActionMask = 2147483647;
+				files = (
+				);
+				runOnlyForDeploymentPostprocessing = 0;
+			};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		30A80B672F378D3500E168B4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		30A80B752F378D3500E168B4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+			30A80B7F2F378D3500E168B4 /* Sources */ = {
+				isa = PBXSourcesBuildPhase;
+				buildActionMask = 2147483647;
+				files = (
+				);
+				runOnlyForDeploymentPostprocessing = 0;
+			};
+			A1B2C3D42F53A0010000000C /* Sources */ = {
+				isa = PBXSourcesBuildPhase;
+				buildActionMask = 2147483647;
+				files = (
+				);
+				runOnlyForDeploymentPostprocessing = 0;
+			};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		30A80B7B2F378D3500E168B4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 30A80B6A2F378D3500E168B4 /* PetPottyTrainer */;
+			targetProxy = 30A80B7A2F378D3500E168B4 /* PBXContainerItemProxy */;
+		};
+			30A80B852F378D3500E168B4 /* PBXTargetDependency */ = {
+				isa = PBXTargetDependency;
+				target = 30A80B6A2F378D3500E168B4 /* PetPottyTrainer */;
+				targetProxy = 30A80B842F378D3500E168B4 /* PBXContainerItemProxy */;
+			};
+			A1B2C3D42F53A00100000003 /* PBXTargetDependency */ = {
+				isa = PBXTargetDependency;
+				target = A1B2C3D42F53A00100000009 /* PetWidgetExtension */;
+				targetProxy = A1B2C3D42F53A00100000002 /* PBXContainerItemProxy */;
+			};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		30A80B8B2F378D3500E168B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 6FFS39JK8T;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		30A80B8C2F378D3500E168B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 6FFS39JK8T;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		30A80B8E2F378D3500E168B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = PetPottyTrainer/PetPottyTrainer.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 6FFS39JK8T;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PetPottyTrainer/Info.plist;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.5;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.petpottytrainer.PetPottyTrainer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Debug;
+		};
+		30A80B8F2F378D3500E168B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = PetPottyTrainer/PetPottyTrainer.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 6FFS39JK8T;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PetPottyTrainer/Info.plist;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.5;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.petpottytrainer.PetPottyTrainer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Release;
+		};
+		30A80B912F378D3500E168B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				MACOSX_DEPLOYMENT_TARGET = 15.5;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.petpottytrainer.PetPottyTrainerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PetPottyTrainer.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PetPottyTrainer";
+				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Debug;
+		};
+		30A80B922F378D3500E168B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				MACOSX_DEPLOYMENT_TARGET = 15.5;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.petpottytrainer.PetPottyTrainerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PetPottyTrainer.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PetPottyTrainer";
+				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Release;
+		};
+		30A80B942F378D3500E168B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				MACOSX_DEPLOYMENT_TARGET = 15.5;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.petpottytrainer.PetPottyTrainerUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = PetPottyTrainer;
+				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Debug;
+		};
+			30A80B952F378D3500E168B4 /* Release */ = {
+				isa = XCBuildConfiguration;
+				buildSettings = {
+					CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				MACOSX_DEPLOYMENT_TARGET = 15.5;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.petpottytrainer.PetPottyTrainerUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = PetPottyTrainer;
+				XROS_DEPLOYMENT_TARGET = 2.5;
+				};
+				name = Release;
+			};
+			A1B2C3D42F53A0010000000E /* Debug */ = {
+				isa = XCBuildConfiguration;
+				buildSettings = {
+					APPLICATION_EXTENSION_API_ONLY = YES;
+					CODE_SIGN_ENTITLEMENTS = PetWidgetExtension/PetWidgetExtension.entitlements;
+					CODE_SIGN_STYLE = Automatic;
+					CURRENT_PROJECT_VERSION = 2;
+					DEVELOPMENT_TEAM = 6FFS39JK8T;
+					GENERATE_INFOPLIST_FILE = NO;
+					INFOPLIST_FILE = PetWidgetExtension/Info.plist;
+					IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+					LD_RUNPATH_SEARCH_PATHS = (
+						"$(inherited)",
+						"@executable_path/Frameworks",
+						"@executable_path/../../Frameworks",
+					);
+					MARKETING_VERSION = 1.1.0;
+					PRODUCT_BUNDLE_IDENTIFIER = com.petpottytrainer.PetPottyTrainer.WidgetExtension;
+					PRODUCT_NAME = "$(TARGET_NAME)";
+					SDKROOT = auto;
+					SKIP_INSTALL = YES;
+					SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+					SWIFT_EMIT_LOC_STRINGS = NO;
+					SWIFT_VERSION = 5.0;
+					TARGETED_DEVICE_FAMILY = 1;
+					XROS_DEPLOYMENT_TARGET = 2.5;
+				};
+				name = Debug;
+			};
+			A1B2C3D42F53A0010000000F /* Release */ = {
+				isa = XCBuildConfiguration;
+				buildSettings = {
+					APPLICATION_EXTENSION_API_ONLY = YES;
+					CODE_SIGN_ENTITLEMENTS = PetWidgetExtension/PetWidgetExtension.entitlements;
+					CODE_SIGN_STYLE = Automatic;
+					CURRENT_PROJECT_VERSION = 2;
+					DEVELOPMENT_TEAM = 6FFS39JK8T;
+					GENERATE_INFOPLIST_FILE = NO;
+					INFOPLIST_FILE = PetWidgetExtension/Info.plist;
+					IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+					LD_RUNPATH_SEARCH_PATHS = (
+						"$(inherited)",
+						"@executable_path/Frameworks",
+						"@executable_path/../../Frameworks",
+					);
+					MARKETING_VERSION = 1.1.0;
+					PRODUCT_BUNDLE_IDENTIFIER = com.petpottytrainer.PetPottyTrainer.WidgetExtension;
+					PRODUCT_NAME = "$(TARGET_NAME)";
+					SDKROOT = auto;
+					SKIP_INSTALL = YES;
+					SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+					SWIFT_EMIT_LOC_STRINGS = NO;
+					SWIFT_VERSION = 5.0;
+					TARGETED_DEVICE_FAMILY = 1;
+					XROS_DEPLOYMENT_TARGET = 2.5;
+				};
+				name = Release;
+			};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		30A80B662F378D3500E168B4 /* Build configuration list for PBXProject "PetPottyTrainer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				30A80B8B2F378D3500E168B4 /* Debug */,
+				30A80B8C2F378D3500E168B4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		30A80B8D2F378D3500E168B4 /* Build configuration list for PBXNativeTarget "PetPottyTrainer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				30A80B8E2F378D3500E168B4 /* Debug */,
+				30A80B8F2F378D3500E168B4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		30A80B902F378D3500E168B4 /* Build configuration list for PBXNativeTarget "PetPottyTrainerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				30A80B912F378D3500E168B4 /* Debug */,
+				30A80B922F378D3500E168B4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+			30A80B932F378D3500E168B4 /* Build configuration list for PBXNativeTarget "PetPottyTrainerUITests" */ = {
+				isa = XCConfigurationList;
+				buildConfigurations = (
+					30A80B942F378D3500E168B4 /* Debug */,
+					30A80B952F378D3500E168B4 /* Release */,
+				);
+				defaultConfigurationIsVisible = 0;
+				defaultConfigurationName = Release;
+			};
+			A1B2C3D42F53A0010000000D /* Build configuration list for PBXNativeTarget "PetWidgetExtension" */ = {
+				isa = XCConfigurationList;
+				buildConfigurations = (
+					A1B2C3D42F53A0010000000E /* Debug */,
+					A1B2C3D42F53A0010000000F /* Release */,
+				);
+				defaultConfigurationIsVisible = 0;
+				defaultConfigurationName = Release;
+			};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		30A80BE82F3791C800E168B4 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		30A80BE92F3791C800E168B4 /* Auth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 30A80BE82F3791C800E168B4 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Auth;
+		};
+		30A80BEB2F3791C800E168B4 /* Functions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 30A80BE82F3791C800E168B4 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Functions;
+		};
+		30A80BED2F3791C800E168B4 /* PostgREST */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 30A80BE82F3791C800E168B4 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = PostgREST;
+		};
+		30A80BEF2F3791C800E168B4 /* Realtime */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 30A80BE82F3791C800E168B4 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Realtime;
+		};
+		30A80BF12F3791C800E168B4 /* Storage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 30A80BE82F3791C800E168B4 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Storage;
+		};
+		30A80BF32F37FFAB00E168B4 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 30A80BE82F3791C800E168B4 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 30A80B632F378D3500E168B4 /* Project object */;
+}
