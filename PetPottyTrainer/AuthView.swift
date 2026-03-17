@@ -81,13 +81,13 @@ struct AuthView: View {
                     .frame(height: 46)
                     .signInWithAppleButtonStyle(.black)
 
-                    Text("Account is required so your pet data syncs across devices and household members.")
+                    Text("Create your account first, then choose whether to start a new household or join one that was shared with you.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
                 .padding(24)
             }
-            .navigationTitle("Pet Potty Trainer")
+            .navigationTitle("Pet Manager")
             .overlay {
                 if appState.isBusy {
                     ZStack {
@@ -118,7 +118,7 @@ struct AuthView: View {
                 .foregroundStyle(.orange)
             Text("Build better potty habits")
                 .font(.title2.weight(.semibold))
-            Text("Track pee and poo events in seconds, including from your home screen widget.")
+            Text("Track pee and poo events in seconds, whether you're setting up your own pet or joining a shared household.")
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
         }

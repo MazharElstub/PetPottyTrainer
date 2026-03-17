@@ -9,8 +9,14 @@ struct PetPottyTrainerApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(appState)
+                .preferredColorScheme(appState.appAppearancePreference.resolvedColorScheme)
                 .task {
                     await appState.bootstrap()
+                }
+                .onOpenURL { url in
+                    Task {
+                        await appState.handleIncomingURL(url)
+                    }
                 }
         }
         .onChange(of: scenePhase) { _, newValue in
@@ -18,6 +24,19 @@ struct PetPottyTrainerApp: App {
             Task {
                 await appState.appDidBecomeActive()
             }
+        }
+    }
+}
+
+private extension AppAppearancePreference {
+    var resolvedColorScheme: ColorScheme? {
+        switch self {
+        case .system:
+            return nil
+        case .light:
+            return .light
+        case .dark:
+            return .dark
         }
     }
 }

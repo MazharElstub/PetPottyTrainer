@@ -13,8 +13,13 @@
 - This runs:
 - `supabase link --project-ref <ref>`
 - `supabase db push`
-- `supabase functions deploy edge_create_invite --project-ref <ref>`
-- `supabase functions deploy edge_accept_invite --project-ref <ref>`
+- `supabase functions deploy edge_create_invite --project-ref <ref> --no-verify-jwt`
+- `supabase functions deploy edge_accept_invite --project-ref <ref> --no-verify-jwt`
+- `supabase functions deploy edge_delete_account --project-ref <ref> --no-verify-jwt`
+
+### Why `--no-verify-jwt` for the edge functions
+- `edge_create_invite`, `edge_accept_invite`, and `edge_delete_account` validate the bearer token inside the function by calling Supabase Auth (`auth.getUser()`).
+- Disabling gateway JWT verification avoids false 401s when access tokens are not accepted by the gateway verifier format.
 
 ## 4) Configure app keys
 - Use:
@@ -26,6 +31,8 @@
 - Register `petpottytrainer://auth/callback` as a redirect URL.
 
 ## Notes
+- Edge functions that need privileged reads/writes expect `SUPABASE_SERVICE_ROLE_KEY` to be configured in Supabase secrets.
 - Edge function folders are:
 - `Supabase/functions/edge_create_invite`
 - `Supabase/functions/edge_accept_invite`
+- `Supabase/functions/edge_delete_account`

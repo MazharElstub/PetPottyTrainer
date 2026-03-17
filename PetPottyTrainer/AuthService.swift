@@ -11,9 +11,11 @@ struct AuthSession: Codable, Sendable {
 
 protocol AuthServicing {
     func restoreSession() async throws -> AuthSession?
+    func refreshSession(afterUnauthorized currentSession: AuthSession?) async throws -> AuthSession?
     func signUp(email: String, password: String, displayName: String) async throws -> AuthSession
     func signIn(email: String, password: String) async throws -> AuthSession
     func signInWithApple(idToken: String, nonce: String?, displayName: String?) async throws -> AuthSession
+    func updateStoredSessionDisplayName(_ displayName: String, currentSession: AuthSession?) async throws -> AuthSession?
     func signOut(currentAccessToken: String?) async
 }
 
@@ -41,6 +43,22 @@ final class SupabaseAuthService: AuthServicing {
         }
 
         let stored = try decoder.decode(AuthSession.self, from: data)
+
+        // If Supabase is now configured, discard local fallback sessions.
+        if config != nil, stored.accessToken == "local-dev-token" {
+            KeychainStore.delete(service: Constants.keychainService, account: Constants.keychainAccount)
+            return nil
+        }
+
+        // Discard sessions issued for a different Supabase project.
+        if let config,
+           let issuerHost = jwtIssuerHost(fromAccessToken: stored.accessToken),
+           issuerHost.caseInsensitiveCompare(config.url.host ?? "") != .orderedSame
+        {
+            KeychainStore.delete(service: Constants.keychainService, account: Constants.keychainAccount)
+            return nil
+        }
+
         guard let expiresAt = stored.expiresAt else {
             return stored
         }
@@ -50,8 +68,29 @@ final class SupabaseAuthService: AuthServicing {
         }
 
         guard let refreshed = try await refreshSession(stored) else {
-            return stored
+            KeychainStore.delete(service: Constants.keychainService, account: Constants.keychainAccount)
+            return nil
         }
+        try persist(session: refreshed)
+        return refreshed
+    }
+
+    func refreshSession(afterUnauthorized currentSession: AuthSession?) async throws -> AuthSession? {
+        let baseSession: AuthSession?
+        if let currentSession {
+            baseSession = currentSession
+        } else {
+            baseSession = try await restoreSession()
+        }
+        guard let baseSession else {
+            return nil
+        }
+
+        guard let refreshed = try await refreshSession(baseSession) else {
+            KeychainStore.delete(service: Constants.keychainService, account: Constants.keychainAccount)
+            return nil
+        }
+
         try persist(session: refreshed)
         return refreshed
     }
@@ -166,6 +205,27 @@ final class SupabaseAuthService: AuthServicing {
         return mapped
     }
 
+    func updateStoredSessionDisplayName(_ displayName: String, currentSession: AuthSession?) async throws -> AuthSession? {
+        let trimmedDisplayName = displayName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedDisplayName.isEmpty else {
+            return currentSession
+        }
+
+        if let currentSession {
+            let updatedSession = currentSession.withDisplayName(trimmedDisplayName)
+            try persist(session: updatedSession)
+            return updatedSession
+        }
+
+        guard let restoredSession = try await restoreSession() else {
+            return nil
+        }
+
+        let updatedSession = restoredSession.withDisplayName(trimmedDisplayName)
+        try persist(session: updatedSession)
+        return updatedSession
+    }
+
     func signOut(currentAccessToken: String?) async {
         defer {
             KeychainStore.delete(service: Constants.keychainService, account: Constants.keychainAccount)
@@ -244,6 +304,30 @@ final class SupabaseAuthService: AuthServicing {
             throw AuthServiceError.server("Request failed with status \(http.statusCode)")
         }
     }
+
+    private func jwtIssuerHost(fromAccessToken token: String) -> String? {
+        let parts = token.split(separator: ".")
+        guard parts.count >= 2 else { return nil }
+
+        var payload = String(parts[1])
+            .replacingOccurrences(of: "-", with: "+")
+            .replacingOccurrences(of: "_", with: "/")
+        let remainder = payload.count % 4
+        if remainder > 0 {
+            payload += String(repeating: "=", count: 4 - remainder)
+        }
+
+        guard let data = Data(base64Encoded: payload),
+              let claims = try? JSONDecoder().decode(JWTClaims.self, from: data),
+              let issuer = claims.iss,
+              let url = URL(string: issuer),
+              let host = url.host
+        else {
+            return nil
+        }
+
+        return host
+    }
 }
 
 enum AuthServiceError: LocalizedError {
@@ -306,4 +390,21 @@ private struct SupabaseErrorPayload: Decodable {
     let error: String?
     let msg: String?
     let error_description: String?
+}
+
+private struct JWTClaims: Decodable {
+    let iss: String?
+}
+
+private extension AuthSession {
+    func withDisplayName(_ displayName: String) -> AuthSession {
+        AuthSession(
+            userID: userID,
+            email: email,
+            displayName: displayName,
+            accessToken: accessToken,
+            refreshToken: refreshToken,
+            expiresAt: expiresAt
+        )
+    }
 }

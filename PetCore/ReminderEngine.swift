@@ -50,9 +50,13 @@ public enum ReminderEngine {
         lastPottyAt: Date?,
         ageWeeks: Int,
         config: ReminderConfig,
-        recentIntervalsMinutes: [Int]
+        recentIntervalsMinutes: [Int],
+        coveragePeriods: [CareCoveragePeriod] = []
     ) -> Date? {
         guard config.enabled else { return nil }
+        if activeCoveragePause(periods: coveragePeriods, now: now) {
+            return nil
+        }
 
         let intervalMinutes: Int
         switch config.mode {
@@ -62,18 +66,85 @@ public enum ReminderEngine {
             intervalMinutes = recommendedIntervalMinutes(ageWeeks: ageWeeks, recentIntervalsMinutes: recentIntervalsMinutes)
         }
 
-        let fallbackStart = now
-        var target = (lastPottyAt ?? fallbackStart).addingTimeInterval(TimeInterval(intervalMinutes * 60))
+        let observedMinutes = lastPottyAt.map {
+            CareCoverageEngine.observedMinutes(between: $0, and: now, excluding: coveragePeriods)
+        } ?? 0
+        let remainingMinutes = max(0, intervalMinutes - observedMinutes)
+        guard remainingMinutes > 0 else {
+            return nil
+        }
+
+        var target = now.addingTimeInterval(TimeInterval(remainingMinutes * 60))
 
         if !isInQuietHours(date: target, startMinutes: config.quietHoursStartMinutes, endMinutes: config.quietHoursEndMinutes) {
             return target
         }
 
         var safety = 0
-        while isInQuietHours(date: target, startMinutes: config.quietHoursStartMinutes, endMinutes: config.quietHoursEndMinutes) && safety < 24 {
-            target = target.addingTimeInterval(30 * 60)
+        while isInQuietHours(date: target, startMinutes: config.quietHoursStartMinutes, endMinutes: config.quietHoursEndMinutes) && safety < 7 {
+            guard let adjusted = nextAllowedDateOutsideQuietHours(
+                from: target,
+                startMinutes: config.quietHoursStartMinutes,
+                endMinutes: config.quietHoursEndMinutes
+            ) else {
+                break
+            }
+            target = adjusted
             safety += 1
         }
         return target
+    }
+
+    public static func nextStatusAlertDate(
+        now: Date,
+        lastEventAt: Date?,
+        thresholdMinutes: Int,
+        coveragePeriods: [CareCoveragePeriod] = []
+    ) -> Date? {
+        guard let lastEventAt else {
+            return nil
+        }
+        if activeCoveragePause(periods: coveragePeriods, now: now) {
+            return nil
+        }
+
+        let observedMinutes = CareCoverageEngine.observedMinutes(between: lastEventAt, and: now, excluding: coveragePeriods)
+        let remainingMinutes = max(0, thresholdMinutes - observedMinutes)
+        guard remainingMinutes > 0 else {
+            return nil
+        }
+
+        return now.addingTimeInterval(TimeInterval(remainingMinutes * 60))
+    }
+
+    private static func activeCoveragePause(periods: [CareCoveragePeriod], now: Date) -> Bool {
+        CareCoverageEngine.activePeriod(in: periods, now: now) != nil
+    }
+
+    private static func nextAllowedDateOutsideQuietHours(
+        from date: Date,
+        startMinutes: Int,
+        endMinutes: Int,
+        calendar: Calendar = .pet
+    ) -> Date? {
+        guard startMinutes != endMinutes else {
+            return date
+        }
+
+        let startOfDay = date.startOfDay(using: calendar)
+        let minuteOfDay = calendar.dateComponents([.hour, .minute], from: date).hour.map { ($0 * 60) + (calendar.dateComponents([.minute], from: date).minute ?? 0) } ?? 0
+
+        if startMinutes < endMinutes {
+            return calendar.date(byAdding: .minute, value: endMinutes, to: startOfDay)
+        }
+
+        if minuteOfDay >= startMinutes {
+            guard let nextDay = calendar.date(byAdding: .day, value: 1, to: startOfDay) else {
+                return nil
+            }
+            return calendar.date(byAdding: .minute, value: endMinutes, to: nextDay)
+        }
+
+        return calendar.date(byAdding: .minute, value: endMinutes, to: startOfDay)
     }
 }

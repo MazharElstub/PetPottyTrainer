@@ -1,8 +1,23 @@
 {
   "images" : [
-    {"idiom" : "universal", "scale" : "1x", "filename" : "launch-logo@1x.png"},
-    {"idiom" : "universal", "scale" : "2x", "filename" : "launch-logo@2x.png"},
-    {"idiom" : "universal", "scale" : "3x", "filename" : "launch-logo@3x.png"}
+    {
+      "filename" : "Pet Manager_Launch Icon.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "Pet Manager_Launch Icon 1.png",
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "filename" : "Pet Manager_Launch Icon 2.png",
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
   ],
-  "info" : {"version" : 1, "author" : "xcode"}
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
 }

@@ -13,6 +13,14 @@ Deno.serve(async (req) => {
   try {
     const url = Deno.env.get("SUPABASE_URL") ?? "";
     const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+
+    if (!url || !anonKey || !serviceRoleKey) {
+      return new Response(JSON.stringify({ message: "Edge function is missing required Supabase environment variables." }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
@@ -25,6 +33,7 @@ Deno.serve(async (req) => {
     const client = createClient(url, anonKey, {
       global: { headers: { Authorization: authHeader } },
     });
+    const adminClient = createClient(url, serviceRoleKey);
 
     const { token } = await req.json();
     if (!token) {
@@ -42,7 +51,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    const { data: invite, error: inviteError } = await client
+    const { data: invite, error: inviteError } = await adminClient
       .from("invitations")
       .select("id, household_id, role, email, expires_at, accepted_at")
       .eq("token_hash", token)
@@ -76,13 +85,15 @@ Deno.serve(async (req) => {
       });
     }
 
-    const { error: memberError } = await client
+    const { error: memberError } = await adminClient
       .from("household_members")
       .upsert({
         household_id: invite.household_id,
         user_id: user.id,
         role: invite.role,
         status: "active",
+      }, {
+        onConflict: "household_id,user_id",
       });
 
     if (memberError) {
@@ -92,7 +103,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    const { error: updateError } = await client
+    const { error: updateError } = await adminClient
       .from("invitations")
       .update({ accepted_at: new Date().toISOString() })
       .eq("id", invite.id);
@@ -104,7 +115,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    return new Response(JSON.stringify({ message: "Invite accepted" }), {
+    return new Response(JSON.stringify({ message: "Invite accepted", household_id: invite.household_id }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {

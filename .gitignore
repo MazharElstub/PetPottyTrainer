@@ -5,3 +5,5 @@ DerivedData/
 *.xcodeproj/xcuserdata/
 *.xcodeproj/project.xcworkspace/xcuserdata/
 *.swp
+Supabase/.temp/
+Supabase/supabase/

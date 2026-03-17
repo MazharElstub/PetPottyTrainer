@@ -27,12 +27,16 @@ run_supabase() {
   fi
 }
 
-cd "$SUPABASE_DIR"
+# Supabase CLI expects the default directory layout at ./supabase/*.
+# This repository keeps it under ./Supabase/*, so we run from repo root
+# where case-insensitive filesystems resolve the path correctly.
+cd "$ROOT_DIR"
 
 run_supabase login --token "$SUPABASE_ACCESS_TOKEN"
 run_supabase link --project-ref "$SUPABASE_PROJECT_REF"
 run_supabase db push
-run_supabase functions deploy edge_create_invite --project-ref "$SUPABASE_PROJECT_REF"
-run_supabase functions deploy edge_accept_invite --project-ref "$SUPABASE_PROJECT_REF"
+run_supabase functions deploy edge_create_invite --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt
+run_supabase functions deploy edge_accept_invite --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt
+run_supabase functions deploy edge_delete_account --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt
 
 echo "Supabase migration and functions deployed for project: $SUPABASE_PROJECT_REF"

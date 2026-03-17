@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pet Manager | Shared pet care and potty tracking</title>
+    <meta name="description" content="Pet Manager helps households track potty events, reminders, routines, pet profiles, and shared care from one simple iPhone app.">
+    <meta name="theme-color" content="#f6efe4">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script defer src="/assets/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell topbar">
+        <a class="brand" href="/" aria-label="Pet Manager home">
+          <span class="brand-mark" aria-hidden="true">PM</span>
+          <span class="brand-copy">Pet Manager<small>Shared Care, Calmer Routines</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/" aria-current="page">Home</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+          <a href="/accessibility/">Accessibility</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">iPhone App</span>
+            <h1>Keep pet routines steady, even when care is shared.</h1>
+            <p class="lead">Pet Manager helps families, carers, and co-owners log potty events, monitor reminders, manage household invites, and keep every pet’s routine visible in one place.</p>
+            <div class="pill-row" aria-label="Highlights">
+              <span class="pill">Shared household access</span>
+              <span class="pill">Fast potty logging</span>
+              <span class="pill">Photo profiles</span>
+              <span class="pill">Smart reminders</span>
+            </div>
+            <div class="hero-actions">
+              <a class="button" href="#launch-checklist">Add your App Store link before launch</a>
+              <a class="button-secondary" href="/support/">Get support details</a>
+            </div>
+            <p class="small-print">This site includes the public pages typically needed for App Store Connect, including support, privacy, and user privacy choices.</p>
+          </div>
+
+          <div class="hero-panel">
+            <div class="hero-card">
+              <div class="hero-stat-grid">
+                <div class="hero-stat">
+                  <strong>1 tap</strong>
+                  <span>Quick pee, poo, and accident logging in the app.</span>
+                </div>
+                <div class="hero-stat">
+                  <strong>Shared</strong>
+                  <span>Household invites help everyone stay on the same timeline.</span>
+                </div>
+                <div class="hero-stat">
+                  <strong>Alerts</strong>
+                  <span>Reminder settings and red-status notifications for dogs.</span>
+                </div>
+                <div class="hero-stat">
+                  <strong>Private</strong>
+                  <span>No ad tracking, no in-app advertising, no data sales.</span>
+                </div>
+              </div>
+              <div class="callout">
+                Built for the realities of day-to-day pet care: quick checks, low-friction updates, and clear context when more than one person is involved.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">What it does</span>
+              <h2>Designed around real pet care coordination</h2>
+            </div>
+            <p class="muted">The current app supports account sign-in, shared households, event timelines, reminders, widgets, and pet profile photos.</p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <h3>Track routines clearly</h3>
+              <p>Log pee, poo, accident, and related care events without digging through menus. Insights and timelines help you spot patterns over time.</p>
+            </article>
+            <article class="card">
+              <h3>Coordinate with other carers</h3>
+              <p>Create or join a household, invite other members, and keep everyone working from the same shared pet history.</p>
+            </article>
+            <article class="card">
+              <h3>Personalize care settings</h3>
+              <p>Set reminder intervals, quiet hours, status thresholds, widget defaults, and profile photos for each pet.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell split-grid">
+          <div class="list-card span-6">
+            <span class="eyebrow">App Store-ready pages</span>
+            <h2>Public information in one place</h2>
+            <ul class="checklist">
+              <li><a class="inline-link" href="/support/">Support</a> for contact details, FAQs, and deletion help.</li>
+              <li><a class="inline-link" href="/privacy/">Privacy policy</a> covering data, permissions, and services used.</li>
+              <li><a class="inline-link" href="/privacy-choices/">Privacy choices</a> for access, correction, and deletion requests.</li>
+              <li><a class="inline-link" href="/terms/">Terms</a> for account-based service use.</li>
+              <li><a class="inline-link" href="/accessibility/">Accessibility</a> details to support App Store disclosure work.</li>
+            </ul>
+          </div>
+          <div class="list-card span-6">
+            <span class="eyebrow">Current app signals</span>
+            <h2>How Pet Manager handles data today</h2>
+            <p>Pet Manager currently supports email/password sign-in and Sign in with Apple, local notifications, photo library access for pet profile pictures, and camera access for household invite QR scanning.</p>
+            <div class="metric">
+              <div>
+                <strong>No tracking</strong>
+                <span>App privacy manifest currently declares no tracking domains and no collected data types.</span>
+              </div>
+              <span class="pill">Supabase-backed sync</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <section class="footer-card" id="launch-checklist">
+          <span class="eyebrow">Launch checklist</span>
+          <h3>Before you publish</h3>
+          <p>Replace the placeholder App Store link, support inbox, and legal business details on the support and privacy pages. If your Netlify site URL changes, update the matching iOS bundle links too.</p>
+          <p class="footer-note">Copyright <span data-year></span> Pet Manager. All rights reserved.</p>
+        </section>
+        <nav class="footer-card" aria-label="Footer">
+          <h3>Pages</h3>
+          <ul class="footer-links">
+            <li><a href="/support/">Support</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/terms/">Terms</a></li>
+            <li><a href="/privacy-choices/">Privacy choices</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
+            <li><a href="/eu-labels/">EU labels</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

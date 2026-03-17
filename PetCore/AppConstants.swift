@@ -10,4 +10,12 @@ public enum AppConstants {
 
     public static let eventRetryMaxSeconds: TimeInterval = 300
     public static let eventRetryBaseSeconds: TimeInterval = 2
+
+    public static var sharedDefaults: UserDefaults {
+        UserDefaults(suiteName: appGroupID) ?? .standard
+    }
+
+    public static func widgetDefaultPetKey(userID: UUID?) -> String {
+        "widget.defaultPet.\(userID?.uuidString ?? "anonymous")"
+    }
 }

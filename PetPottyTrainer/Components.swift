@@ -1,5 +1,11 @@
 import SwiftUI
 
+extension Color {
+    static let appPageBackground = Color(uiColor: .systemGroupedBackground)
+    static let appCardBackground = Color(uiColor: .systemBackground)
+    static let appNeutralPanelBackground = Color(uiColor: .secondarySystemGroupedBackground)
+}
+
 struct MetricCard: View {
     let title: String
     let value: String
@@ -22,7 +28,7 @@ struct MetricCard: View {
         .padding(14)
         .background(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(Color(uiColor: .secondarySystemBackground))
+                .fill(Color.appCardBackground)
         )
     }
 }
@@ -48,8 +54,42 @@ struct EventTypeBadge: View {
             return .brown
         case "accident":
             return .red
+        case "litter clean":
+            return .green
         default:
             return .gray
         }
+    }
+}
+
+struct CapsuleMenuLabel: View {
+    let title: String
+    var width: CGFloat = 154
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+
+            Spacer(minLength: 0)
+
+            Image(systemName: "chevron.down")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .frame(width: width, alignment: .leading)
+        .background(
+            Capsule(style: .continuous)
+                .fill(Color.appCardBackground)
+        )
+        .overlay(
+            Capsule(style: .continuous)
+                .stroke(Color.black.opacity(0.04), lineWidth: 1)
+        )
     }
 }

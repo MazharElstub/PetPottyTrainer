@@ -1,7 +1,7 @@
 import Foundation
 
 public enum CSVExporter {
-    public static func exportEvents(_ events: [PottyEventRecord], timezone: TimeZone = .current) -> String {
+    public static func exportEvents(_ events: [CareEventRecord], timezone: TimeZone = .current) -> String {
         let formatter = ISO8601DateFormatter()
         formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         formatter.timeZone = timezone

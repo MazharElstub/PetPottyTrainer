@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accessibility | Pet Manager</title>
+    <meta name="description" content="Accessibility information and known gaps for Pet Manager.">
+    <meta name="theme-color" content="#f6efe4">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script defer src="/assets/site.js"></script>
+  </head>
+  <body class="page-shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell topbar">
+        <a class="brand" href="/" aria-label="Pet Manager home">
+          <span class="brand-mark" aria-hidden="true">PM</span>
+          <span class="brand-copy">Pet Manager<small>Accessibility</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+          <a href="/accessibility/" aria-current="page">Accessibility</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="shell page-hero-grid">
+          <div class="page-hero-copy">
+            <span class="eyebrow">Accessibility URL</span>
+            <h1>Accessibility and current support status</h1>
+            <p class="lead">This page is designed to support App Store accessibility disclosures and to give users a plain-language overview of what works well today and what still needs improvement.</p>
+          </div>
+          <aside class="page-hero-panel">
+            <div class="page-hero-card">
+              <div>
+                <span class="label">Feedback email</span>
+                <a class="inline-link" href="mailto:accessibility@petmanager.app">accessibility@petmanager.app</a>
+              </div>
+              <div>
+                <span class="label">Status</span>
+                <p>Accessibility review in progress. Update this page as you test and improve the shipping app.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell rights-grid">
+          <article class="card">
+            <h2>Areas likely to work well</h2>
+            <p>Much of Pet Manager is built with standard SwiftUI and iOS interface controls for navigation, forms, settings, and account screens, which generally work better with platform accessibility features than heavily custom controls.</p>
+          </article>
+          <article class="card">
+            <h2>Areas under review</h2>
+            <p>Widgets, charts, dense analytics views, and camera-based QR scanning can present additional accessibility challenges and should be validated with VoiceOver, larger text, and contrast testing.</p>
+          </article>
+          <article class="card">
+            <h2>Device features that matter</h2>
+            <p>Users may rely on Dynamic Type, VoiceOver, color contrast, switch control, and reduced motion preferences. Final App Store accessibility labels should reflect actual tested behavior, not assumptions.</p>
+          </article>
+          <article class="card">
+            <h2>How to report barriers</h2>
+            <p>Email <a class="inline-link" href="mailto:accessibility@petmanager.app">accessibility@petmanager.app</a> with the device, iOS version, feature used, and the accessibility tool involved.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell list-card">
+          <span class="eyebrow">Recommended next steps</span>
+          <h2>Before submitting accessibility labels</h2>
+          <ul class="checklist">
+            <li>Test onboarding, authentication, settings, and account deletion with VoiceOver enabled.</li>
+            <li>Check reminder settings and pet detail screens at larger Dynamic Type sizes.</li>
+            <li>Validate color contrast in dashboards, charts, and widget states.</li>
+            <li>Document any known limitations honestly on this page and in internal release notes.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <section class="footer-card">
+          <h3>Keep this current</h3>
+          <p>This page should change as your accessibility testing improves. If you provide an App Store Connect Accessibility URL, make sure the claims here match the actual shipping build.</p>
+          <p class="footer-note">Copyright <span data-year></span> Pet Manager.</p>
+        </section>
+        <section class="footer-card">
+          <h3>Related pages</h3>
+          <ul class="footer-links">
+            <li><a href="/support/">Support</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/eu-labels/">EU labels</a></li>
+          </ul>
+        </section>
+      </div>
+    </footer>
+  </body>
+</html>
+
